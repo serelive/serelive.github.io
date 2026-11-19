@@ -1,0 +1,9 @@
+# Keep non-public sources out of GitHub Pages branch/Jekyll builds.
+exclude:
+  - materials
+  - AGENTS.md
+  - README.md
+  - tools
+  - templates
+  - .build
+  - .vscode
