@@ -1,5 +1,4 @@
 _site/
 .build/
-# Private reference records remain local; keep the editable CV source trackable.
-materials/*
-!materials/Resume.tex
+# Keep CV sources and reference records local.
+/materials/
