@@ -93,7 +93,7 @@ header {
   width: 56px;
   height: auto;
   stroke: #285e5b;
-  stroke-width: 2;
+  stroke-width: 1.6;
 }
 .dark .brand svg { stroke: var(--accent) }
 nav { gap: clamp(1.6rem, 3vw, 2.7rem) }
@@ -287,22 +287,14 @@ footer {
   html { scroll-behavior: smooth }
   .arrow { transition: transform .2s ease }
 
-  /* Keep the shared origin fixed while each strand follows the one above it. */
   .brand path {
-    --lag: 0s;
-    transform-origin: 2px 27px;
-    animation: wave 6s ease-in-out infinite, tide 18s ease-in-out infinite;
-    animation-delay: var(--lag), calc(2 * var(--lag));
+    animation: tide 18s ease-in-out infinite;
   }
-  .brand path:nth-child(2) { --lag: .16s }
-  .brand path:nth-child(3) { --lag: .32s }
-  .brand path:nth-child(4) { --lag: .48s }
-  .brand path:nth-child(5) { --lag: .64s }
+  .brand path:nth-child(2) { animation-delay: .32s }
+  .brand path:nth-child(3) { animation-delay: .64s }
+  .brand path:nth-child(4) { animation-delay: .96s }
+  .brand path:nth-child(5) { animation-delay: 1.28s }
   .brand:is(:hover, :focus-visible) path { animation-play-state: paused }
-  @keyframes wave {
-    28% { transform: scaleY(1.16) skewX(11deg) }
-    72% { transform: scale(.96, .72) skewX(-5deg) }
-  }
   @keyframes tide {
     30% { stroke: var(--lavender) }
     58% { stroke: var(--peach) }
