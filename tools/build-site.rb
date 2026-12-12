@@ -4,6 +4,7 @@ require 'erb'
 Dir.chdir(File.expand_path('..', __dir__))
 
 INTERESTS = %w[Philosophy Psychology Trading Writing].freeze
+BRANCHFOLD_URL = 'https://serelive.github.io/branchfold/'.freeze
 TOPICS = {
   'learning' => 'Continual learning',
   'credit' => 'Temporal credit assignment',
@@ -21,7 +22,11 @@ def page(path, title, template, topic: nil)
   path
 end
 
-pages = [page('index.html', 'Home', 'home'), page('pages/cv.html', 'Curriculum vitae', 'cv')]
+pages = [
+  page('index.html', 'Home', 'home'),
+  page('pages/cv.html', 'Curriculum vitae', 'cv'),
+  page('pages/branchfold.html', 'Branchfold', 'branchfold')
+]
 INTERESTS.each do |title|
   pages << page("pages/#{title.downcase}.html", title, 'interest')
 end
@@ -30,7 +35,7 @@ TOPICS.each do |slug, title|
 end
 
 # Only copy public files. In particular, never serve the materials directory.
-assets = %w[CNAME styles/index.css assets/site.js assets/mark.svg assets/icons.svg assets/tracts.svg documents/Resume.pdf]
+assets = %w[CNAME styles/index.css assets/site.js assets/branchfold.js assets/mark.svg assets/icons.svg assets/tracts.svg documents/Resume.pdf]
 fonts = %w[inter source-serif-4].flat_map do |name|
   ["assets/fonts/#{name}.woff2", "assets/fonts/#{name}-LICENSE.txt"]
 end

@@ -18,6 +18,7 @@
     <nav aria-label="Main">
       <a href="/"<%= ' aria-current="page"' if home %>>Home</a>
       <a href="/#research"<%= ' aria-current="true"' if topic %>>Research</a>
+      <a href="/#projects"<%= ' aria-current="true"' if template == 'branchfold' %>>Projects</a>
       <details class="interests" id="interests">
         <summary<%= ' class="active"' if INTERESTS.include?(title) %>>Interests <svg aria-hidden="true"><use href="/assets/icons.svg#chevron"/></svg></summary>
         <div>

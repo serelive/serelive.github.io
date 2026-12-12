@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Bingfan Wu, a statistics undergraduate at USTC interested in computational neuroscience and machine learning.">
+  <title>Branchfold | Bingfan Wu</title>
+  <link rel="icon" href="/assets/mark.svg">
+  <link rel="stylesheet" href="/styles/index.css">
+  <script defer src="/assets/site.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header>
+    <a class="brand" href="/" aria-label="Bingfan Wu, home">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 40" aria-hidden="true" fill="none" stroke="#285e5b" stroke-linecap="round" stroke-width="1.6">
+        <path d="M2 31.3C5 36 12 34.1 18 32.4C25 30.5 22 6.3 29.5 6.3S34 31.8 43 31.8C47 31.8 51 31.5 54 31.2"/>
+        <path d="M2 28.7C5 33.8 12 30.6 19 30C25 29.5 24 10.2 30.5 10.2S36 28.9 43.5 29C48 29.1 51 29.9 54 30.2"/>
+        <path d="M2 26.1C5 31 12 27.5 20 28.4C26 29.1 26 13.3 32 13.3S37 24.9 43 26.3L54 29.1"/>
+        <path d="M2 23.7C5 27.8 10 24.4 20 27.1C27 29 27 15.5 33.5 15.5S38 25.4 54 27.7"/>
+        <path d="M2 21.9C6 24 12 23.6 20 25.8C28 28 28 17.4 34.5 17.4S40 25.1 54 25.9"/>
+      </svg>
+    </a>
+    <nav aria-label="Main">
+      <a href="/">Home</a>
+      <a href="/#research">Research</a>
+      <a href="/#projects" aria-current="true">Projects</a>
+      <details class="interests" id="interests">
+        <summary>Interests <svg aria-hidden="true"><use href="/assets/icons.svg#chevron"/></svg></summary>
+        <div>
+          <a href="/pages/philosophy.html">Philosophy</a>
+          <a href="/pages/psychology.html">Psychology</a>
+          <a href="/pages/trading.html">Trading</a>
+          <a href="/pages/writing.html">Writing</a>
+        </div>
+      </details>
+      <a href="/documents/Resume.pdf" aria-label="CV (PDF)">CV <svg aria-hidden="true"><use href="/assets/icons.svg#external"/></svg></a>
+    </nav>
+    <button class="theme" type="button" aria-label="Dark mode" aria-pressed="false" hidden>
+      <svg aria-hidden="true"><use href="/assets/icons.svg#moon"/></svg>
+      <svg aria-hidden="true"><use href="/assets/icons.svg#sun"/></svg>
+    </button>
+  </header>
+  <main id="main">
+    <article class="article project-page">
+      <a class="back" href="/#projects"><span aria-hidden="true">←</span> Selected projects</a>
+      <h1>Branchfold</h1>
+      <p>I built Branchfold to break a rough plan into smaller steps. It turns a Markdown checklist into a tree, so I can focus on one branch or move a task and all its subtasks together.</p>
+      <div class="project-links">
+        <a href="https://serelive.github.io/branchfold/">Open Branchfold <svg aria-hidden="true"><use href="/assets/icons.svg#external"/></svg></a>
+        <a href="https://github.com/Serelive/branchfold">Source on GitHub <svg aria-hidden="true"><use href="/assets/icons.svg#external"/></svg></a>
+      </div>
+
+      <h2>Planning a paper presentation</h2>
+      <p>Collapse “Prepare slides” to hide its subtasks.<span hidden id="demo-hint"> Check off “Rehearse” to see the Markdown change.</span></p>
+      <div class="task-example">
+        <section aria-labelledby="tree-heading">
+          <h3 id="tree-heading">Task tree</h3>
+          <details open>
+            <summary>Present a paper</summary>
+            <label><input type="checkbox" checked> Read the paper</label>
+            <details open>
+              <summary>Prepare slides</summary>
+              <label><input type="checkbox" checked> Pick a figure</label>
+              <label><input type="checkbox"> Explain the result</label>
+            </details>
+            <label><input type="checkbox"> Rehearse</label>
+          </details>
+        </section>
+        <section hidden aria-labelledby="markdown-heading">
+          <h3 id="markdown-heading">Markdown</h3>
+          <pre><code></code></pre>
+        </section>
+      </div>
+      <p>The web app keeps the tree in your browser. You can export it as a Markdown checklist or a JSON backup. I also built a VS Code extension that uses the same editor.</p>
+    </article>
+    <script src="/assets/branchfold.js" defer></script>
+  </main>
+  <footer id="contact">
+    <span>© Bingfan Wu</span>
+    <a href="mailto:bingfanwu@mail.ustc.edu.cn">bingfanwu@mail.ustc.edu.cn</a>
+  </footer>
+</body>
+</html>

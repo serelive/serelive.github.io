@@ -11,7 +11,7 @@
       </div>
       <img src="/assets/tracts.svg" class="tracts" alt="" width="560" height="430">
     </section>
-    <section id="research" aria-labelledby="research-title">
+    <section class="index-section" id="research" aria-labelledby="research-title">
       <h2 id="research-title">Research</h2>
       <ul>
 <% TOPICS.each do |slug, name| -%>
@@ -24,4 +24,18 @@
         </li>
 <% end -%>
       </ul>
+    </section>
+    <section class="index-section" id="projects" aria-labelledby="projects-title">
+      <h2 id="projects-title">Selected projects</h2>
+      <article class="project">
+        <svg class="figure" aria-hidden="true"><use href="/assets/icons.svg#branchfold"/></svg>
+        <div>
+          <h3><a href="/pages/branchfold.html">Branchfold</a> <time datetime="2026">2026</time></h3>
+          <p>A Markdown task tree editor for the web and VS Code.</p>
+          <div class="project-links">
+            <a href="/pages/branchfold.html">Project details <svg aria-hidden="true"><use href="/assets/icons.svg#forward"/></svg></a>
+            <a href="<%= BRANCHFOLD_URL %>">Open app <svg aria-hidden="true"><use href="/assets/icons.svg#external"/></svg></a>
+          </div>
+        </div>
+      </article>
     </section>

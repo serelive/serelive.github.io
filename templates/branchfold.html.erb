@@ -1,0 +1,33 @@
+    <article class="article project-page">
+      <a class="back" href="/#projects"><span aria-hidden="true">←</span> Selected projects</a>
+      <h1><%= title %></h1>
+      <p>I built Branchfold to break a rough plan into smaller steps. It turns a Markdown checklist into a tree, so I can focus on one branch or move a task and all its subtasks together.</p>
+      <div class="project-links">
+        <a href="<%= BRANCHFOLD_URL %>">Open Branchfold <svg aria-hidden="true"><use href="/assets/icons.svg#external"/></svg></a>
+        <a href="https://github.com/Serelive/branchfold">Source on GitHub <svg aria-hidden="true"><use href="/assets/icons.svg#external"/></svg></a>
+      </div>
+
+      <h2>Planning a paper presentation</h2>
+      <p>Collapse “Prepare slides” to hide its subtasks.<span hidden id="demo-hint"> Check off “Rehearse” to see the Markdown change.</span></p>
+      <div class="task-example">
+        <section aria-labelledby="tree-heading">
+          <h3 id="tree-heading">Task tree</h3>
+          <details open>
+            <summary>Present a paper</summary>
+            <label><input type="checkbox" checked> Read the paper</label>
+            <details open>
+              <summary>Prepare slides</summary>
+              <label><input type="checkbox" checked> Pick a figure</label>
+              <label><input type="checkbox"> Explain the result</label>
+            </details>
+            <label><input type="checkbox"> Rehearse</label>
+          </details>
+        </section>
+        <section hidden aria-labelledby="markdown-heading">
+          <h3 id="markdown-heading">Markdown</h3>
+          <pre><code></code></pre>
+        </section>
+      </div>
+      <p>The web app keeps the tree in your browser. You can export it as a Markdown checklist or a JSON backup. I also built a VS Code extension that uses the same editor.</p>
+    </article>
+    <script src="/assets/branchfold.js" defer></script>
