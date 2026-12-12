@@ -3,15 +3,39 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Bingfan Wu — Statistics undergraduate at USTC, interested in theoretical computational neuroscience.">
-  <title><%= home ? "Bingfan Wu" : title + " | Bingfan Wu" %></title>
-  <link rel="icon" href="/assets/avatar.jpg">
+  <meta name="theme-color" content="#fffaf3">
+  <meta name="description" content="Bingfan Wu, a statistics undergraduate at USTC interested in computational neuroscience and machine learning.">
+  <title><%= home ? 'Bingfan Wu' : title + ' | Bingfan Wu' %></title>
+  <link rel="icon" href="/assets/mark.svg">
   <link rel="stylesheet" href="/styles/index.css">
+  <script defer src="/assets/site.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header"><a class="wordmark" href="/">Bingfan Wu</a><%= nav %></header>
-  <main id="main"><%= body %></main>
-  <footer><span>Bingfan Wu · USTC</span><a href="https://github.com/Serelive">GitHub</a><a href="https://serelive.github.io/">serelive.github.io</a></footer>
+  <header class="site-header">
+    <a class="wordmark" href="/"><img src="/assets/mark.svg" width="42" height="42" alt="">Bingfan Wu</a>
+    <nav aria-label="Main">
+      <a href="/"<%= ' aria-current="page"' if home %>>Home</a>
+      <a href="/#research"<%= ' aria-current="true"' if topic %>>Research</a>
+      <details class="interests" id="interests">
+        <summary<%= ' class="active"' if INTERESTS.include?(title) %>>Interests <svg aria-hidden="true"><use href="/assets/icons.svg#chevron"/></svg></summary>
+        <div>
+<% INTERESTS.each do |interest| -%>
+          <a href="/pages/<%= interest.downcase %>.html"<%= ' aria-current="page"' if title == interest %>><%= interest %></a>
+<% end -%>
+        </div>
+      </details>
+      <a href="/documents/Resume.pdf" aria-label="CV (PDF)">CV <svg aria-hidden="true"><use href="/assets/icons.svg#external"/></svg></a>
+    </nav>
+    <a class="contact pill" href="mailto:bingfanwu@mail.ustc.edu.cn"><svg aria-hidden="true"><use href="/assets/icons.svg#mail"/></svg>Contact</a>
+  </header>
+  <main id="main">
+<%= body -%>
+  </main>
+  <footer id="contact">
+    <span>© Bingfan Wu</span>
+    <a href="mailto:bingfanwu@mail.ustc.edu.cn">bingfanwu@mail.ustc.edu.cn</a>
+    <a href="https://github.com/Serelive">GitHub <svg aria-hidden="true"><use href="/assets/icons.svg#external"/></svg></a>
+  </footer>
 </body>
 </html>

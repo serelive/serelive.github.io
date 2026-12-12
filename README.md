@@ -1,37 +1,29 @@
 # Bingfan Wu’s academic homepage
 
-Plain English HTML/CSS website for GitHub Pages. No client-side JavaScript or external fonts are required.
+Static HTML for GitHub Pages. Ruby generates the pages from ERB templates. The site serves its own fonts and SVG illustrations. Navigation and reading work without JavaScript.
 
 ## Build and preview
 
+Run these commands from the repository root with Ruby and WEBrick installed.
+
 ```sh
-sh tools/build-cv.sh
 ruby tools/build-site.rb
-ruby -run -e httpd _site -p 8000
+ruby -run -e httpd _site -b 127.0.0.1 -p 8080
 ```
 
-Open http://localhost:8000/. The CV command uses the installed `latexmk`/pdfLaTeX toolchain and copies the result to [documents/Resume.pdf](documents/Resume.pdf). Its fallback creates missing TeX formats locally, without changing the system installation. It requires TeX Live and Latin Modern fonts. Preview requires Ruby and WEBrick.
+Open <http://127.0.0.1:8080/>. The build regenerates `index.html`, `pages/*.html` and the local preview in `_site/`. Keep the generated HTML alongside the sources for branch-based publishing.
 
-Edit homepage copy in [templates/home.html](templates/home.html), the shared page layout in [templates/layout.html.erb](templates/layout.html.erb), navigation and page generation in [tools/build-site.rb](tools/build-site.rb), styling in [styles/index.css](styles/index.css), and the original CV source in [materials/Resume.tex](materials/Resume.tex). Rebuild after editing. Commit the generated HTML and public PDF alongside their sources when ready to publish.
+## Edit the site
 
-## Publishing and privacy
+- Change shared navigation and contact links in `templates/layout.html.erb`.
+- Edit the introduction in `templates/home.html.erb`, the research summaries in `tools/build-site.rb` and the longer articles in `templates/research.html.erb`.
+- Edit the illustration in `templates/kitten.svg`, its behavior in `assets/site.js` and styles in `styles/index.css`. Local font licenses are in `assets/fonts/`.
+- To refresh the public CV, copy the author-approved PDF to `documents/Resume.pdf`. The website build uses that PDF as supplied. The older TeX build script is independent of the website.
 
-The existing root-level HTML and [CNAME](CNAME) are retained. No deployment was performed or workflow replaced. This checkout has no GitHub Actions publishing workflow; the remote Pages branch/folder setting could not be confirmed because the GitHub API was rate-limited. Before deployment, verify that Pages uses the existing root branch/Jekyll build. Do not upload the whole checkout as a raw artifact.
+## Preview and publishing
 
-[_config.yml](_config.yml) excludes materials, editorial instructions, tooling, and templates from branch-based Jekyll output. The local builder creates [_site/](_site/) using an explicit public-file allowlist. Private source PDFs and editorial materials are ignored by Git; the updated TeX source is intentionally trackable but excluded from Pages. Git ignore rules do not remove already published files from repository history.
+Check both narrow and wide screens. Test the Interests menu with Tab, Enter and Escape. Follow each research and interest link and reload it. Check that the CV opens and the contact link uses the correct academic address.
 
-The retained custom domain is **serelive.com**. The requested homepage link in the site and CV is **https://serelive.github.io/**; GitHub Pages may redirect this URL to the custom domain. Resolving that difference requires the author’s domain decision before deployment.
+Only serve the generated preview directory locally. The builder uses a public-file allowlist. For GitHub Pages branch builds, `_config.yml` excludes the private materials, editorial instructions, templates and tooling. Keep those exclusions in sync with the preview. Avoid uploading the whole checkout as a raw artifact.
 
-## Local verification (19 November 2026)
-
-- Compiled and visually inspected the one-page CV; verified all three PDF URI annotations.
-- Opened the rendered site’s CV link.
-- Followed all four interest links and reloaded each URL directly; checked titles and placeholder text.
-- Checked phone rendering, phone and desktop layout geometry, keyboard focus, and email destinations. No horizontal overflow was found at the measured 312px and 1152px viewport widths.
-- Desktop screenshots from the integrated browser did not match its reported viewport geometry; a reliable desktop visual capture remains outstanding. The browser integration became unavailable during the final attempt.
-- Confirmed the preview artifact contains only intended HTML, CSS, avatar, public CV, and CNAME.
-- Jekyll is not installed locally, so the local build uses the static allowlist builder; remote Pages configuration remains unverified.
-
-Unused legacy fonts, images, animation scripts, and stylesheets have been removed. Generated preview and TeX cache files are ignored; private reference materials remain local. The existing CV page URL is retained for incoming links.
-
-The reference materials provide no research start date or public Branchfold URL; neither was invented.
+The existing `CNAME` specifies `serelive.com`. GitHub Pages may redirect `https://serelive.github.io/` to that domain. Confirm the remote Pages configuration before deployment.

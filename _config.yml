@@ -1,5 +1,6 @@
 # Keep non-public sources out of GitHub Pages branch/Jekyll builds.
 exclude:
+  - assets/avatar.jpg
   - materials
   - AGENTS.md
   - README.md

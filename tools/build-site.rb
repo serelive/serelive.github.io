@@ -1,29 +1,43 @@
-# Static pages are committed for branch-based GitHub Pages. No browser JavaScript.
+# Commit the generated HTML for branch-based GitHub Pages.
 require 'fileutils'
 require 'erb'
-ROOT = File.expand_path('..', __dir__)
-Dir.chdir(ROOT)
-NAV = '<nav aria-label="Main navigation"><a href="/">Home</a><a href="/#research">Research</a><a href="/documents/Resume.pdf">CV (PDF)</a><a href="/#interests">Interests</a><a href="mailto:bingfanwu@mail.ustc.edu.cn">Contact</a></nav>'
-def page(title, body, home: false)
-  nav = home ? NAV.sub('href="/"', 'href="/" aria-current="page"') : NAV
-  ERB.new(File.read('templates/layout.html.erb')).result(binding)
+Dir.chdir(File.expand_path('..', __dir__))
+
+INTERESTS = %w[Philosophy Psychology Trading Writing].freeze
+TOPICS = [
+  ['learning', 'Continual learning', 'What helps a neural network hold on to old memories as it forms new ones?'],
+  ['credit', 'Credit assignment', 'When a reward arrives late, which earlier connections should change?'],
+  ['imaging', 'Neuroimaging', 'I study how to trace nerve fibers through 3D images of the mouse brain.']
+].freeze
+
+def render(template, context)
+  ERB.new(File.read("templates/#{template}.html.erb"), trim_mode: '-').result(context)
 end
-intro = File.read('templates/home.html')
-File.write('index.html', page('Home', intro, home: true))
-%w[Philosophy Psychology Trading Writing].each do |title|
-  File.write("pages/#{title.downcase}.html", page(title, "<section class=\"simple-page\"><p class=\"eyebrow\">Interests</p><h1>#{title}</h1><p>Under construction.</p></section>"))
+
+def page(path, title, template, topic: nil)
+  home = path == 'index.html'
+  body = render(template, binding)
+  File.write(path, render('layout', binding))
+  path
 end
-File.write('pages/cv.html', page('Curriculum vitae', '<section class="simple-page"><p class="eyebrow">Academic background</p><h1>Curriculum vitae</h1><p><a href="/documents/Resume.pdf">Download my CV (PDF)</a></p><p>My education, research experience, selected coursework, and skills.</p></section>'))
-# Explicit allowlist: private editorial sources never enter the preview output.
+
+pages = [page('index.html', 'Home', 'home'), page('pages/cv.html', 'Curriculum vitae', 'cv')]
+INTERESTS.each do |title|
+  pages << page("pages/#{title.downcase}.html", title, 'interest')
+end
+TOPICS.each do |slug, title, _|
+  pages << page("pages/#{slug}.html", title, 'research', topic: slug)
+end
+
+# Only copy public files. In particular, never serve the materials directory.
+assets = %w[CNAME styles/index.css assets/site.js assets/mark.svg assets/icons.svg documents/Resume.pdf]
+fonts = %w[fraunces nunito-sans caveat].flat_map do |name|
+  ["assets/fonts/#{name}.woff2", "assets/fonts/#{name}-LICENSE.txt"]
+end
 FileUtils.rm_rf('_site')
-FileUtils.mkdir_p('_site')
-%w[index.html CNAME assets/avatar.jpg pages/cv.html pages/philosophy.html pages/psychology.html pages/trading.html pages/writing.html].each do |path|
+(pages + assets + fonts).each do |path|
   target = File.join('_site', path)
   FileUtils.mkdir_p(File.dirname(target))
   FileUtils.cp(path, target)
 end
-FileUtils.mkdir_p('_site/styles')
-FileUtils.cp('styles/index.css', '_site/styles')
-FileUtils.mkdir_p('_site/documents')
-FileUtils.cp('documents/Resume.pdf', '_site/documents')
-puts 'Built static site in _site/'
+puts "Built #{pages.size} pages in _site/"

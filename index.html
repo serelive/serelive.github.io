@@ -3,31 +3,183 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Bingfan Wu — Statistics undergraduate at USTC, interested in theoretical computational neuroscience.">
+  <meta name="theme-color" content="#fffaf3">
+  <meta name="description" content="Bingfan Wu, a statistics undergraduate at USTC interested in computational neuroscience and machine learning.">
   <title>Bingfan Wu</title>
-  <link rel="icon" href="/assets/avatar.jpg">
+  <link rel="icon" href="/assets/mark.svg">
   <link rel="stylesheet" href="/styles/index.css">
+  <script defer src="/assets/site.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header"><a class="wordmark" href="/">Bingfan Wu</a><nav aria-label="Main navigation"><a href="/" aria-current="page">Home</a><a href="/#research">Research</a><a href="/documents/Resume.pdf">CV (PDF)</a><a href="/#interests">Interests</a><a href="mailto:bingfanwu@mail.ustc.edu.cn">Contact</a></nav></header>
-  <main id="main"><section class="intro" aria-labelledby="intro-title">
-  <div class="intro-copy"><p class="eyebrow">Statistics · Neuroscience</p><h1 id="intro-title">Bingfan Wu</h1>
-  <p class="lead">How can a brain keep learning from a continuous stream of experience?</p>
-  <p>I’m an undergraduate studying statistics at the University of Science and Technology of China (USTC), where I’m also pursuing a minor in computer science and technology.</p>
-  <p>I’m interested in theoretical computational neuroscience: what the organization of a brain’s circuits gives it before it starts to learn, and what experience can change.</p>
-  <p class="intro-links"><a href="#research">Explore my research interests</a><a href="/documents/Resume.pdf">Download CV (PDF)</a></p></div>
-  <aside class="intro-art" aria-label="Personal avatar"><img src="/assets/avatar.jpg" width="1920" height="1280" alt="Bingfan Wu’s abstract black-wave avatar">
-  <svg class="neurite" viewBox="0 0 200 220" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true" focusable="false"><path d="M102 210V160L91 135L103 108L96 82L105 50L101 16M103 108L135 89L151 56L177 39M151 56L147 27M135 89L170 92L189 77M96 82L69 61L45 56L23 31M69 61L67 32L75 13M91 135L55 120L37 94L13 85M55 120L26 132M102 160L128 140L159 137L179 119M159 137L178 156"/><circle cx="102" cy="160" r="3" fill="currentColor"/></svg></aside>
-</section>
-<section class="section-row" id="research" aria-labelledby="research-title"><h2 id="research-title">Research interests</h2><div class="section-copy">
-  <h3>Learning over time</h3><p>In a recurrent circuit, the effects of an event can outlast the event itself. When an outcome arrives much later, how could a learning rule use that outcome to update the connections that contributed to it? I’m interested in this problem of temporal credit assignment and in the different roles that feedforward and recurrent connections might play in learning.</p>
-  <h3>What carries over from brains to models?</h3><p>I’d like to understand which features of a biological learning system could be realized in a different physical system. One way to make that question concrete is to compare models that learn the same task but make different predictions about what an animal will learn next. I’m particularly interested in how constraints shaped by evolution might account for those differences.</p>
-</div></section>
-<section class="section-row" aria-labelledby="current-title"><h2 id="current-title">Current work</h2><div class="section-copy"><h3>Structural neuroimaging · VISoR</h3><p>I help prepare volumetric fluorescence microscopy data from mice acquired with VISoR imaging. I’m learning how local estimates of fiber orientation are used to trace bundles of neuronal processes through a volume. One question this raises for me is how to tell whether a reconstructed path follows the underlying anatomy.</p></div></section>
-<section class="section-row" id="interests" aria-labelledby="interests-title"><h2 id="interests-title">Interests</h2><div class="interest-links"><a href="/pages/philosophy.html">Philosophy</a><a href="/pages/psychology.html">Psychology</a><a href="/pages/trading.html">Trading</a><a href="/pages/writing.html">Writing</a></div></section>
-<section class="section-row" id="contact" aria-labelledby="contact-title"><h2 id="contact-title">Contact</h2><div class="section-copy"><p>I welcome conversations about learning, brains, and research.</p><a href="mailto:bingfanwu@mail.ustc.edu.cn">bingfanwu@mail.ustc.edu.cn</a></div></section>
-</main>
-  <footer><span>Bingfan Wu · USTC</span><a href="https://github.com/Serelive">GitHub</a><a href="https://serelive.github.io/">serelive.github.io</a></footer>
+  <header class="site-header">
+    <a class="wordmark" href="/"><img src="/assets/mark.svg" width="42" height="42" alt="">Bingfan Wu</a>
+    <nav aria-label="Main">
+      <a href="/" aria-current="page">Home</a>
+      <a href="/#research">Research</a>
+      <details class="interests" id="interests">
+        <summary>Interests <svg aria-hidden="true"><use href="/assets/icons.svg#chevron"/></svg></summary>
+        <div>
+          <a href="/pages/philosophy.html">Philosophy</a>
+          <a href="/pages/psychology.html">Psychology</a>
+          <a href="/pages/trading.html">Trading</a>
+          <a href="/pages/writing.html">Writing</a>
+        </div>
+      </details>
+      <a href="/documents/Resume.pdf" aria-label="CV (PDF)">CV <svg aria-hidden="true"><use href="/assets/icons.svg#external"/></svg></a>
+    </nav>
+    <a class="contact pill" href="mailto:bingfanwu@mail.ustc.edu.cn"><svg aria-hidden="true"><use href="/assets/icons.svg#mail"/></svg>Contact</a>
+  </header>
+  <main id="main">
+    <section class="intro" aria-labelledby="name">
+      <div class="bio">
+        <h1 id="name">
+          <span class="hello">Hi, I’m <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 20 11 5M14 24 29 11M19 31 35 29"/></svg></span>
+          Bingfan Wu
+        </h1>
+        <p>I’m a statistics undergraduate at <abbr title="University of Science and Technology of China">USTC</abbr>, interested in the intersection of <strong>computational neuroscience</strong> and <strong>machine learning</strong>.</p>
+        <p>How do brains and machines keep learning without forgetting what they already know?</p>
+        <div class="actions">
+          <a class="pill primary" href="#research">Explore research <svg aria-hidden="true"><use href="/assets/icons.svg#down"/></svg></a>
+          <a class="github" href="https://github.com/Serelive"><svg aria-hidden="true"><use href="/assets/icons.svg#github"/></svg>GitHub <svg aria-hidden="true"><use href="/assets/icons.svg#external"/></svg></a>
+        </div>
+      </div>
+      <div class="study">
+        <svg class="kitten" viewBox="0 0 540 430" fill="none" stroke="#63473c" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <defs>
+            <path id="spark" d="M0-15Q2-2 12 0Q2 2 0 15Q-2 2-12 0Q-2-2 0-15Z" fill="#ffda78" stroke="#a96e32" stroke-width="2.2"/>
+            <path id="heart" d="M0 12C-28-4-8-19 0-7C8-19 28-4 0 12Z" fill="#f59691" stroke="#aa554a" stroke-width="2.3"/>
+            <path id="head" d="M148 157Q141 108 155 67Q158 55 172 62Q201 74 222 99Q259 91 300 99Q329 71 355 61Q366 57 370 71Q381 111 373 158Q390 181 385 210C379 249 330 265 260 265C192 265 142 250 136 209Q132 186 148 157Z"/>
+            <clipPath id="fur"><use href="#head"/></clipPath>
+          </defs>
+          <path fill="#ffeddc" stroke="none" d="M90 314C18 230 65 146 151 125C197 114 207 71 284 73C382 77 405 147 450 177C529 231 493 323 410 359C334 393 144 388 90 314"/>
+          <ellipse cx="269" cy="390" rx="208" ry="14" stroke="none" fill="#eedccc" opacity=".7"/>
+          <!-- Orbit and a little network -->
+          <g transform="translate(81 125) rotate(-31)" stroke-width="2.8">
+            <circle r="28" fill="#c7b9ea"/>
+            <path d="M-25 12Q-8 32 12 23Q26 17 27-3Q8 13-25 12" fill="#aea0d9" stroke="none"/>
+            <path d="M-27-8C-65-6-63 9-3 9C54 9 66-6 27-8" stroke="#795551"/>
+            <path d="M-14-11Q-9-18-2-19" stroke="#fff4ec" stroke-width="4"/>
+          </g>
+          <g transform="translate(424 88) rotate(12)" stroke-width="2.7">
+            <path d="M-17 28 1-21 43-5 24 33-17 28 43-5M1-21 24 33M43-5 54-36"/>
+            <circle cx="54" cy="-36" r="6" fill="#ffdc87"/><circle cx="43" cy="-5" r="10" fill="#b7dcc2"/>
+            <circle cx="1" cy="-21" r="9" fill="#ffc7aa"/><circle cx="-17" cy="28" r="7.5" fill="#abd5e5"/>
+            <circle cx="24" cy="33" r="7" fill="#ccbeeb"/>
+          </g>
+          <g class="twinkle">
+            <use href="#spark" transform="translate(106 47) scale(.8)"/>
+            <use href="#spark" transform="translate(490 167) scale(1.15)"/>
+            <use href="#spark" transform="translate(54 221) scale(1.22)"/>
+            <use href="#spark" transform="translate(88 203) scale(.55)"/>
+            <path d="M33 161v12m-6-6h12m371-139v12m-6-6h12m81 277v15m-7-8h14" stroke="#bc8770" stroke-width="3"/>
+            <circle cx="68" cy="66" r="4" fill="#edae94" stroke="none"/>
+            <circle cx="507" cy="124" r="3.5" fill="#b2cfbd" stroke="none"/>
+            <circle cx="416" cy="180" r="4" fill="#df9c86" stroke="none"/>
+          </g>
+          <!-- Leaves -->
+          <g stroke="#5a6150" stroke-width="2.8" fill="#b1d2ad">
+            <path d="M125 362Q93 302 74 280M103 327Q76 317 54 320"/>
+            <path d="M96 312Q55 307 59 265Q94 273 96 312ZM86 318Q62 343 32 318Q45 302 86 318Z"/>
+            <path d="M105 325Q86 292 110 273Q127 300 105 325Z" fill="#c3ddb2"/>
+            <path d="M414 373Q442 335 455 330M444 340Q449 302 477 299Q476 333 444 340ZM435 349Q461 326 488 350Q464 369 435 349Z"/>
+          </g>
+          <!-- Curled tail -->
+          <path d="M350 310C408 333 465 291 459 232C456 199 417 203 421 236Q426 278 353 261" fill="#ffbf88"/>
+          <path d="M422 243Q445 231 457 241M416 255Q437 254 449 273M397 264Q418 274 422 299" stroke="#df8957" stroke-width="9"/>
+          <path d="M146 310Q144 188 251 186Q393 188 391 314" fill="#fff9ed"/>
+          <!-- Ears and patches -->
+          <g class="face">
+            <use href="#head" fill="#fffcf1"/>
+            <g clip-path="url(#fur)" stroke="none">
+              <path fill="#ffc591" d="M135 171Q186 185 216 153Q243 128 235 83L143 43Z"/>
+              <path fill="#ffc591" d="M278 86Q277 131 312 149Q357 176 389 144V32Z"/>
+              <path d="M147 208Q159 257 259 255Q359 257 383 208V280H133Z" fill="#f6e4cd"/>
+              <path d="M203 130Q215 113 213 98M305 98Q303 110 315 121" stroke="#ec9a66" stroke-width="9"/>
+            </g>
+            <use href="#head"/>
+            <path d="M164 132Q160 111 168 83Q183 89 199 109M326 109Q341 91 356 84Q363 109 357 132" fill="#f69e95" stroke-width="3"/>
+            <g stroke="none" fill="#ffb6aa">
+              <ellipse cx="185" cy="209" rx="20" ry="10"/><ellipse cx="335" cy="209" rx="20" ry="10"/>
+            </g>
+            <path d="M179 206l-3 6m12-6-3 6m145-6-3 6m12-6-3 6" stroke="#f08c81" stroke-width="2.5"/>
+            <g class="eyes" fill="#49372e" stroke="none">
+              <ellipse cx="211" cy="187" rx="9" ry="12"/><ellipse cx="309" cy="187" rx="9" ry="12"/>
+              <circle cx="208" cy="183" r="3" fill="white"/><circle cx="306" cy="183" r="3" fill="white"/>
+            </g>
+            <path class="happy" d="M199 191Q210 174 222 191M298 191Q309 174 321 191" stroke-width="5"/>
+            <path d="M254 199Q260 197 266 199L260 204Z" fill="#805248"/>
+            <path d="M260 204Q258 218 246 211M260 204Q262 218 274 211"/>
+            <path d="M158 194l-41-9m40 23-44 5m49 9-32 13m233-41 39-10m-38 24 43 5m-47 9 31 12" stroke-width="3"/>
+          </g>
+          <!-- Stack of textbooks -->
+          <g transform="rotate(-2 252 362)">
+            <rect x="106" y="345" width="304" height="45" rx="13" fill="#c8bae9"/>
+            <path d="M403 353H145Q132 366 144 382H403Q396 366 403 353" fill="#fff4d8" stroke-width="2.8"/>
+            <path d="M403 353h7m-7 29h7m-289-29q-7 12 0 27"/>
+            <path d="M151 363h71m94 10h77m-34-11h33" stroke="#ddb88e" stroke-width="2.2"/>
+            <path d="M262 366v38l13-9 13 9v-38Z" fill="#f49989" stroke-width="2.6"/>
+          </g>
+          <g transform="rotate(2 260 323)">
+            <rect x="123" y="302" width="295" height="44" rx="14" fill="#a8d5bd"/>
+            <path d="M125 310H372Q385 323 372 338H125Q131 324 125 310Z" fill="#fff6dc" stroke-width="2.8"/>
+            <path d="M403 311q7 12 0 26"/>
+            <path d="M135 320h73m93 10h65m-224-2h21" stroke="#ddb88e" stroke-width="2.2"/>
+          </g>
+          <!-- Open book -->
+          <path d="M258 265Q197 230 102 239L130 307Q209 300 246 324Q256 331 270 324Q316 300 390 307L416 239Q326 227 258 265Z" fill="#f28e82"/>
+          <path d="M259 257Q218 218 117 231L124 244Q200 240 259 274Q321 240 392 244L401 231Q310 219 259 257Z" fill="#fff6df" stroke-width="2.8"/>
+          <path d="M258 269Q201 233 108 239L133 298Q203 292 250 317Q260 321 269 317Q313 293 386 298L411 239Q319 232 258 269Z" fill="#ffb2a1" stroke-width="3"/>
+          <path d="M250 270v45m18-46v46" stroke="#a55a51" stroke-width="2.5"/>
+          <path d="M144 273C128 270 123 256 132 243C141 227 174 225 179 247Q182 256 172 267Q161 277 144 273ZM374 273C393 271 397 256 387 243C376 228 345 225 340 247Q337 256 348 267Q357 277 374 273Z" fill="#fffaf0"/>
+          <path d="M144 270q-3-6-1-12m12 14q-3-7 0-12m220 10q3-6 1-12m-12 14q3-7 0-12" stroke-width="2.6"/>
+          <use href="#spark" transform="translate(321 276) scale(.85)"/>
+          <g class="happy love">
+            <use href="#heart" transform="translate(135 57) rotate(-15)"/>
+            <use href="#heart" transform="translate(385 48) rotate(21) scale(.82)"/>
+            <use href="#heart" transform="translate(401 85) rotate(12) scale(.48)"/>
+          </g>
+        </svg>
+        <button type="button" hidden aria-label="Pet the kitten"><span>pet me!</span></button>
+        <span class="sr-only" role="status"></span>
+      </div>
+    </section>
+    <section id="research" aria-labelledby="research-title">
+      <h2 id="research-title">Research <svg aria-hidden="true"><use href="/assets/icons.svg#stars"/></svg></h2>
+      <div class="cards">
+        <a class="card learning" href="/pages/learning.html">
+          <svg class="drawing" aria-hidden="true"><use href="/assets/icons.svg#learning"/></svg>
+          <svg class="arrow" aria-hidden="true"><use href="/assets/icons.svg#forward"/></svg>
+          <h3>Continual learning</h3>
+          <p>What helps a neural network hold on to old memories as it forms new ones?</p>
+        </a>
+        <a class="card credit" href="/pages/credit.html">
+          <svg class="drawing" aria-hidden="true"><use href="/assets/icons.svg#credit"/></svg>
+          <svg class="arrow" aria-hidden="true"><use href="/assets/icons.svg#forward"/></svg>
+          <h3>Credit assignment</h3>
+          <p>When a reward arrives late, which earlier connections should change?</p>
+        </a>
+        <a class="card imaging" href="/pages/imaging.html">
+          <svg class="drawing" aria-hidden="true"><use href="/assets/icons.svg#imaging"/></svg>
+          <svg class="arrow" aria-hidden="true"><use href="/assets/icons.svg#forward"/></svg>
+          <h3>Neuroimaging</h3>
+          <p>I study how to trace nerve fibers through 3D images of the mouse brain.</p>
+        </a>
+      </div>
+    </section>
+    <section class="about">
+      <h2>About me</h2>
+      <div>
+        <p>I study statistics at the University of Science and Technology of China (USTC), where I’m also pursuing a minor in computer science and technology.</p>
+        <p>I help prepare 3D fluorescence images of mouse brains acquired with VISoR. In my <a href="/pages/imaging.html">neuroimaging research</a>, I’m learning how to trace nerve fibers through these images and how to tell when a reconstructed path follows the underlying anatomy.</p>
+        <a class="pill" href="/documents/Resume.pdf"><svg aria-hidden="true"><use href="/assets/icons.svg#file"/></svg>View CV (PDF)</a>
+      </div>
+    </section>
+  </main>
+  <footer id="contact">
+    <span>© Bingfan Wu</span>
+    <a href="mailto:bingfanwu@mail.ustc.edu.cn">bingfanwu@mail.ustc.edu.cn</a>
+    <a href="https://github.com/Serelive">GitHub <svg aria-hidden="true"><use href="/assets/icons.svg#external"/></svg></a>
+  </footer>
 </body>
 </html>

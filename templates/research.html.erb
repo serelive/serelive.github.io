@@ -1,0 +1,33 @@
+    <article class="article <%= topic %>">
+      <a class="back" href="/#research"><span aria-hidden="true">←</span> Research</a>
+      <svg class="drawing" aria-hidden="true"><use href="/assets/icons.svg#<%= topic %>"/></svg>
+      <h1><%= title %></h1>
+<% case topic
+   when 'learning' -%>
+      <p class="question">How can brains and machines keep learning without losing what they already know?</p>
+      <p>I’m interested in how recurrent neural networks learn from a continuous stream of experience. A circuit can carry a memory of an event in its activity. Learning can also change the connections in the circuit. I’d like to understand how these two kinds of memory interact as new experiences arrive.</p>
+      <h2>What does a circuit start with?</h2>
+      <p>Imagine two models that learn the same task equally well. If the task changes, they might make different mistakes or need very different numbers of examples to adapt. Which model better predicts what an animal will learn next?</p>
+      <p>That’s one way I’d like to explore how constraints shaped by evolution influence learning, and which of those constraints might be useful in artificial networks.</p>
+<% when 'credit' -%>
+      <p class="question">When a reward arrives late, which earlier connections should change?</p>
+      <p>Imagine an animal turning left at a fork in a maze. It takes several more turns before it finds food. By the time the reward arrives, the activity that led to the first turn may be long gone.</p>
+      <p>I’m interested in temporal credit assignment, the problem of connecting that later outcome to the earlier decisions that helped bring it about.</p>
+      <h2>What can a learning rule use?</h2>
+      <p>In a recurrent circuit, the effect of one event can persist as activity passes back through the network. I’d like to understand what information about the first turn is still available at the end of the maze. Could a learning rule use that information to update feedforward and recurrent connections differently?</p>
+<% when 'imaging' -%>
+      <p class="question">When I trace a path through a brain image, how can I tell whether it follows a real axon?</p>
+      <p>Since 2026, I’ve been working with Prof. Lingfeng Gou at USTC’s <a href="https://neurophysics.ustc.edu.cn/">Laboratory of Neurophysics and Neurophysiology</a>.</p>
+      <p>I help prepare 3D fluorescence microscopy data from mouse brains imaged with VISoR. I’m learning how estimates of local fiber direction can be joined into longer paths, a process called tractography.</p>
+      <h2>From images to paths</h2>
+      <p>I worked through the mathematics of the CABLE pipeline, from image gradients to estimates of fiber orientation and reconstructed paths. I examined how overlapping image regions affect neighboring estimates and whether a calibration from one brain region can be used in another.</p>
+      <p>A reconstructed path can follow the direction of a bundle without following any single axon. I proposed using sparsely labeled axons to calibrate orientation estimates locally, and outlined how a model might learn to estimate fiber directions from images.</p>
+      <p>I’m now reviewing deep learning methods for automatically tracing sparsely labeled neurons in fluorescence images.</p>
+<% end -%>
+      <aside aria-label="Other research topics">
+<% TOPICS.each do |slug, name, _| -%>
+<% next if slug == topic -%>
+        <a href="/pages/<%= slug %>.html"><%= name %> <span aria-hidden="true">→</span></a>
+<% end -%>
+      </aside>
+    </article>

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <symbol id="chevron" viewBox="0 0 20 20"><path d="m5 8 5 5 5-5"/></symbol>
+  <symbol id="external" viewBox="0 0 20 20"><path d="M5 15 15 5M5 5h10v10"/></symbol>
+  <symbol id="forward" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></symbol>
+  <symbol id="mail" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="m4 7 8 6 8-6"/></symbol>
+  <symbol id="file" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6m-6 4h6"/></symbol>
+  <symbol id="github" viewBox="0 0 24 24">
+    <path fill="currentColor" stroke="none" d="M12 .6a11.7 11.7 0 0 0-3.7 22.8c.6.1.8-.2.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.7-1.3-1.7-1.1-.8.1-.8.1-.8 1.2.1 1.8 1.3 1.8 1.3 1 1.8 2.7 1.3 3.4 1 .1-.7.4-1.2.8-1.5-2.6-.3-5.4-1.3-5.4-5.8 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.7 1.6.3 2.8.2 3.1.8.8 1.2 1.9 1.2 3.2 0 4.5-2.8 5.5-5.4 5.8.4.4.8 1.1.8 2.2v3.1c0 .4.2.7.8.6A11.7 11.7 0 0 0 12 .6Z"/>
+  </symbol>
+  <symbol id="stars" viewBox="0 0 40 40">
+    <path d="M14 8Q16 21 26 23Q16 25 14 37Q12 25 2 23Q12 21 14 8ZM30 2Q31 9 37 10Q31 11 30 18Q29 11 23 10Q29 9 30 2Z" fill="#ffd37b" stroke="#905e35"/>
+  </symbol>
+  <symbol id="learning" viewBox="0 0 80 68">
+    <g stroke="#71463d" stroke-width="2.8">
+      <path fill="#ffc1ac" d="M46 43Q44 57 54 63L63 60Q54 50 61 39Z"/>
+      <path fill="#f6a49d" d="M43 46Q42 57 55 55Q65 59 69 50Q75 41 65 35Z"/>
+      <path fill="#ffb5ac" d="M12 45C1 44 1 27 10 23Q10 12 22 12Q30 2 41 8Q51 4 57 13Q68 13 69 23C80 30 76 44 63 43Q51 40 44 48Q35 57 25 49Q16 53 12 45Z"/>
+      <path d="M10 23q7-4 11 3m1-14q-1 5 5 7M41 8q-8 4-5 11M13 45q-3-10 6-11m7 15q-6-8 3-14m-1-7q8-5 13 2t-1 10m17-27q-7-1-8 7m20 3q-8-2-10 4m-7 16q-5-6 2-11t10 2"/>
+      <path d="M24 57q4 4 9 4M9 54l5 5M66 7l5-4" stroke-width="2.4"/>
+    </g>
+  </symbol>
+  <symbol id="credit" viewBox="0 0 80 68">
+    <g stroke="#435c50" stroke-width="2.6">
+      <path d="m12 19 28-9 28 9-28 15L12 19l28 39 28-9-28-39-28 39 28-15 28 15M12 49l28 9 28-39"/>
+      <g fill="#93cab0"><circle cx="12" cy="19" r="7.5"/><circle cx="12" cy="49" r="7.5"/><circle cx="68" cy="19" r="7.5"/><circle cx="68" cy="49" r="7.5"/></g>
+      <circle cx="40" cy="10" r="7.5" fill="#fff9db"/><circle cx="40" cy="34" r="8" fill="#ffbd91"/><circle cx="40" cy="58" r="7.5" fill="#fff9db"/>
+    </g>
+  </symbol>
+  <symbol id="imaging" viewBox="0 0 80 68">
+    <g stroke="#514463" stroke-width="2.8">
+      <path fill="#bfa9dd" d="M46 18C70 18 78 49 56 60H39C65 53 66 26 42 27Z"/>
+      <g transform="rotate(32 36 20)">
+        <path fill="#fff9e7" d="M32 1h9v37h-9z"/>
+        <rect x="28" y="7" width="17" height="26" rx="3" fill="#bfa9dd"/>
+        <path d="M30 1h13M29 26h15"/>
+      </g>
+      <circle cx="45" cy="22" r="6" fill="#ffdb8d"/>
+      <path d="M13 44h29m-18 0v5h13v-5m-6 5v9"/>
+      <path fill="#d1bbea" d="M16 64Q15 57 22 57H60Q66 57 66 64Z"/>
+      <path fill="#ffde8c" stroke-width="2" d="M14 9q1 9 7 10-6 1-7 9-1-8-7-9 6-1 7-10Z"/>
+    </g>
+  </symbol>
+</svg>
