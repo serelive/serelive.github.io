@@ -31,6 +31,8 @@ Use the public name **Bingfan Wu** throughout. Carry the same site and contact l
 
 ## Repository and verification
 
+After each coherent change, verify it and commit it locally without waiting for a separate request. Stage only files or hunks from that change, including any regenerated site pages. Leave unrelated user edits untouched. Pushing and deployment require a separate request.
+
 1. Inspect the checkout, existing routes, assets, build commands, and GitHub Pages publishing configuration. Reuse the working deployment mechanism and preserve unrelated local changes. If the repository uses a custom domain, retain the configuration and flag any conflict with the requested URL.
 2. Keep transcripts, rank proof, and editorial handoff files out of the published output. If Pages serves directly from a branch, check which files that configuration exposes. Use only the public-facing CV and intended site assets.
 3. Build and preview locally. Check the homepage on a phone-width screen and a desktop screen, follow all four interest links, reload their URLs directly, and open the CV from the rendered site. Check keyboard navigation, visible focus, and contact link destinations.
