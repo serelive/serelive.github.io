@@ -1,6 +1,5 @@
-    <article class="article <%= topic %>">
+    <article class="article">
       <a class="back" href="/#research"><span aria-hidden="true">←</span> Research</a>
-      <svg class="drawing" aria-hidden="true"><use href="/assets/icons.svg#<%= topic %>"/></svg>
       <h1><%= title %></h1>
 <% case topic
    when 'learning' -%>
@@ -25,7 +24,7 @@
       <p>I’m now reviewing deep learning methods for automatically tracing sparsely labeled neurons in fluorescence images.</p>
 <% end -%>
       <aside aria-label="Other research topics">
-<% TOPICS.each do |slug, name, _| -%>
+<% TOPICS.each do |slug, name| -%>
 <% next if slug == topic -%>
         <a href="/pages/<%= slug %>.html"><%= name %> <span aria-hidden="true">→</span></a>
 <% end -%>

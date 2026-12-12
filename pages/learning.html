@@ -3,7 +3,6 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#fffaf3">
   <meta name="description" content="Bingfan Wu, a statistics undergraduate at USTC interested in computational neuroscience and machine learning.">
   <title>Continual learning | Bingfan Wu</title>
   <link rel="icon" href="/assets/mark.svg">
@@ -12,8 +11,8 @@
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header">
-    <a class="wordmark" href="/"><img src="/assets/mark.svg" width="42" height="42" alt="">Bingfan Wu</a>
+  <header>
+    <a class="brand" href="/" aria-label="Bingfan Wu, home"><img src="/assets/mark.svg" width="56" height="40" alt=""></a>
     <nav aria-label="Main">
       <a href="/">Home</a>
       <a href="/#research" aria-current="true">Research</a>
@@ -28,12 +27,14 @@
       </details>
       <a href="/documents/Resume.pdf" aria-label="CV (PDF)">CV <svg aria-hidden="true"><use href="/assets/icons.svg#external"/></svg></a>
     </nav>
-    <a class="contact pill" href="mailto:bingfanwu@mail.ustc.edu.cn"><svg aria-hidden="true"><use href="/assets/icons.svg#mail"/></svg>Contact</a>
+    <button class="theme" type="button" aria-label="Dark mode" aria-pressed="false" hidden>
+      <svg aria-hidden="true"><use href="/assets/icons.svg#moon"/></svg>
+      <svg aria-hidden="true"><use href="/assets/icons.svg#sun"/></svg>
+    </button>
   </header>
   <main id="main">
-    <article class="article learning">
+    <article class="article">
       <a class="back" href="/#research"><span aria-hidden="true">←</span> Research</a>
-      <svg class="drawing" aria-hidden="true"><use href="/assets/icons.svg#learning"/></svg>
       <h1>Continual learning</h1>
       <p class="question">How can brains and machines keep learning without losing what they already know?</p>
       <p>I’m interested in how recurrent neural networks learn from a continuous stream of experience. A circuit can carry a memory of an event in its activity. Learning can also change the connections in the circuit. I’d like to understand how these two kinds of memory interact as new experiences arrive.</p>
@@ -41,15 +42,14 @@
       <p>Imagine two models that learn the same task equally well. If the task changes, they might make different mistakes or need very different numbers of examples to adapt. Which model better predicts what an animal will learn next?</p>
       <p>That’s one way I’d like to explore how constraints shaped by evolution influence learning, and which of those constraints might be useful in artificial networks.</p>
       <aside aria-label="Other research topics">
-        <a href="/pages/credit.html">Credit assignment <span aria-hidden="true">→</span></a>
-        <a href="/pages/imaging.html">Neuroimaging <span aria-hidden="true">→</span></a>
+        <a href="/pages/credit.html">Temporal credit assignment <span aria-hidden="true">→</span></a>
+        <a href="/pages/imaging.html">Fiber tractography with VISoR <span aria-hidden="true">→</span></a>
       </aside>
     </article>
   </main>
   <footer id="contact">
     <span>© Bingfan Wu</span>
     <a href="mailto:bingfanwu@mail.ustc.edu.cn">bingfanwu@mail.ustc.edu.cn</a>
-    <a href="https://github.com/Serelive">GitHub <svg aria-hidden="true"><use href="/assets/icons.svg#external"/></svg></a>
   </footer>
 </body>
 </html>

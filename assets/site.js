@@ -21,25 +21,24 @@ interests.addEventListener('keydown', event => {
   }
 });
 
-// No button or hint until the kitten is ready to respond.
-const study = document.querySelector('.study');
-if (study) {
-  const button = study.querySelector('button');
-  const note = button.querySelector('span');
-  const status = study.querySelector('[role="status"]');
-  const sounds = ['purr…', 'mrrp!', 'meow!', '♡'];
-  let count = 0;
-  let timer;
-  button.hidden = false;
-  button.addEventListener('click', () => {
-    clearTimeout(timer);
-    study.classList.add('petted');
-    note.textContent = sounds[count++ % sounds.length];
-    status.textContent = 'The kitten smiles. ' + note.textContent;
-    timer = setTimeout(() => {
-      study.classList.remove('petted');
-      note.textContent = 'pet me!';
-      status.textContent = '';
-    }, 2200);
-  });
+const theme = document.querySelector('.theme');
+function setDarkMode(enabled) {
+  document.documentElement.classList.toggle('dark', enabled);
+  theme.setAttribute('aria-pressed', String(enabled));
 }
+
+try {
+  setDarkMode(localStorage.getItem('theme') === 'dark');
+} catch {
+  // Browsers may block storage. The switch still works on this page.
+}
+theme.hidden = false;
+theme.addEventListener('click', () => {
+  const dark = !document.documentElement.classList.contains('dark');
+  setDarkMode(dark);
+  try {
+    localStorage.setItem('theme', dark ? 'dark' : 'light');
+  } catch {
+    // Use the selection for this visit only.
+  }
+});

@@ -1,40 +1,27 @@
-    <section class="intro" aria-labelledby="name">
-      <div class="bio">
-        <h1 id="name">
-          <span class="hello">Hi, I’m <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 20 11 5M14 24 29 11M19 31 35 29"/></svg></span>
-          Bingfan Wu
-        </h1>
-        <p>I’m a statistics undergraduate at <abbr title="University of Science and Technology of China">USTC</abbr>, interested in the intersection of <strong>computational neuroscience</strong> and <strong>machine learning</strong>.</p>
-        <p>How do brains and machines keep learning without forgetting what they already know?</p>
-        <div class="actions">
-          <a class="pill primary" href="#research">Explore research <svg aria-hidden="true"><use href="/assets/icons.svg#down"/></svg></a>
-          <a class="github" href="https://github.com/Serelive"><svg aria-hidden="true"><use href="/assets/icons.svg#github"/></svg>GitHub <svg aria-hidden="true"><use href="/assets/icons.svg#external"/></svg></a>
+    <section class="profile" aria-labelledby="name">
+      <div>
+        <h1 id="name">Bingfan Wu</h1>
+        <p>I’m a statistics undergraduate at the University of Science and Technology of China (USTC), where I’m also pursuing a minor in computer science and technology.</p>
+        <p>I’m interested in the intersection of <strong>computational neuroscience</strong> and <strong>machine learning</strong>. How can brains and machines keep learning without forgetting?</p>
+        <div class="links">
+          <a href="mailto:bingfanwu@mail.ustc.edu.cn"><svg aria-hidden="true"><use href="/assets/icons.svg#mail"/></svg>Email</a>
+          <a href="https://github.com/Serelive"><svg aria-hidden="true"><use href="/assets/icons.svg#github"/></svg>GitHub</a>
+          <a href="/documents/Resume.pdf"><svg aria-hidden="true"><use href="/assets/icons.svg#file"/></svg>Curriculum vitae</a>
         </div>
       </div>
-      <div class="study">
-<%= File.read('templates/kitten.svg') -%>
-        <button type="button" hidden aria-label="Pet the kitten"><span>pet me!</span></button>
-        <span class="sr-only" role="status"></span>
-      </div>
+      <img src="/assets/tracts.svg" class="tracts" alt="" width="560" height="430">
     </section>
     <section id="research" aria-labelledby="research-title">
-      <h2 id="research-title">Research <svg aria-hidden="true"><use href="/assets/icons.svg#stars"/></svg></h2>
-      <div class="cards">
-<% TOPICS.each do |slug, name, teaser| -%>
-        <a class="card <%= slug %>" href="/pages/<%= slug %>.html">
-          <svg class="drawing" aria-hidden="true"><use href="/assets/icons.svg#<%= slug %>"/></svg>
-          <svg class="arrow" aria-hidden="true"><use href="/assets/icons.svg#forward"/></svg>
-          <h3><%= name %></h3>
-          <p><%= teaser %></p>
-        </a>
+      <h2 id="research-title">Research</h2>
+      <ul>
+<% TOPICS.each do |slug, name| -%>
+        <li>
+          <a href="/pages/<%= slug %>.html">
+            <svg class="figure <%= slug %>" aria-hidden="true"><use href="/assets/icons.svg#<%= slug %>"/></svg>
+            <%= name %>
+            <svg class="arrow" aria-hidden="true"><use href="/assets/icons.svg#forward"/></svg>
+          </a>
+        </li>
 <% end -%>
-      </div>
-    </section>
-    <section class="about">
-      <h2>About me</h2>
-      <div>
-        <p>I study statistics at the University of Science and Technology of China (USTC), where I’m also pursuing a minor in computer science and technology.</p>
-        <p>I help prepare 3D fluorescence images of mouse brains acquired with VISoR. In my <a href="/pages/imaging.html">neuroimaging research</a>, I’m learning how to trace nerve fibers through these images and how to tell when a reconstructed path follows the underlying anatomy.</p>
-        <a class="pill" href="/documents/Resume.pdf"><svg aria-hidden="true"><use href="/assets/icons.svg#file"/></svg>View CV (PDF)</a>
-      </div>
+      </ul>
     </section>

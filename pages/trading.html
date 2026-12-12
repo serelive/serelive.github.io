@@ -3,7 +3,6 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#fffaf3">
   <meta name="description" content="Bingfan Wu, a statistics undergraduate at USTC interested in computational neuroscience and machine learning.">
   <title>Trading | Bingfan Wu</title>
   <link rel="icon" href="/assets/mark.svg">
@@ -12,8 +11,8 @@
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header">
-    <a class="wordmark" href="/"><img src="/assets/mark.svg" width="42" height="42" alt="">Bingfan Wu</a>
+  <header>
+    <a class="brand" href="/" aria-label="Bingfan Wu, home"><img src="/assets/mark.svg" width="56" height="40" alt=""></a>
     <nav aria-label="Main">
       <a href="/">Home</a>
       <a href="/#research">Research</a>
@@ -28,7 +27,10 @@
       </details>
       <a href="/documents/Resume.pdf" aria-label="CV (PDF)">CV <svg aria-hidden="true"><use href="/assets/icons.svg#external"/></svg></a>
     </nav>
-    <a class="contact pill" href="mailto:bingfanwu@mail.ustc.edu.cn"><svg aria-hidden="true"><use href="/assets/icons.svg#mail"/></svg>Contact</a>
+    <button class="theme" type="button" aria-label="Dark mode" aria-pressed="false" hidden>
+      <svg aria-hidden="true"><use href="/assets/icons.svg#moon"/></svg>
+      <svg aria-hidden="true"><use href="/assets/icons.svg#sun"/></svg>
+    </button>
   </header>
   <main id="main">
     <section class="article">
@@ -40,7 +42,6 @@
   <footer id="contact">
     <span>© Bingfan Wu</span>
     <a href="mailto:bingfanwu@mail.ustc.edu.cn">bingfanwu@mail.ustc.edu.cn</a>
-    <a href="https://github.com/Serelive">GitHub <svg aria-hidden="true"><use href="/assets/icons.svg#external"/></svg></a>
   </footer>
 </body>
 </html>
