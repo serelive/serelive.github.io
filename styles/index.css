@@ -88,8 +88,14 @@ header {
   font-weight: 500;
 }
 .brand { margin-right: auto }
-.brand img { display: block }
-.dark .brand img { filter: brightness(2.3) }
+.brand svg {
+  display: block;
+  width: 56px;
+  height: auto;
+  stroke: #285e5b;
+  stroke-width: 2;
+}
+.dark .brand svg { stroke: var(--accent) }
 nav { gap: clamp(1.6rem, 3vw, 2.7rem) }
 nav > a, summary {
   min-height: 2.5rem;
@@ -247,7 +253,7 @@ footer {
 @media (max-width: 780px) {
   body { width: min(89%, 600px) }
   header { padding: 1rem 0; gap: 1.4rem; font-size: .875rem }
-  .brand img { width: 2.7rem; height: auto }
+  .brand svg { width: 2.7rem }
   nav { gap: 1rem }
   .profile { grid-template-columns: 100%; padding: 3rem 0 2.5rem }
   .profile h1 { font-size: clamp(3rem, 13vw, 4.4rem); margin-bottom: 1.35rem }
@@ -260,7 +266,7 @@ footer {
 }
 @media (max-width: 520px) {
   header { gap: .65rem; font-size: .81rem }
-  .brand img { width: 2rem }
+  .brand svg { width: 2rem }
   nav { gap: clamp(.6rem, 3.3vw, 1.1rem) }
   .theme::before { display: none }
   .theme svg { width: 1.1rem; height: 1.1rem }
@@ -273,11 +279,33 @@ footer {
 @media (max-width: 370px) {
   header { gap: .35rem; font-size: .76rem }
   nav { gap: .55rem }
-  .brand img { width: 1.7rem }
+  .brand svg { width: 1.7rem }
   .links { column-gap: .8rem; font-size: .8rem }
   .interests div { left: 30% }
 }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth }
   .arrow { transition: transform .2s ease }
+
+  /* Keep the shared origin fixed while each strand follows the one above it. */
+  .brand path {
+    --lag: 0s;
+    transform-origin: 2px 27px;
+    animation: wave 6s ease-in-out infinite, tide 18s ease-in-out infinite;
+    animation-delay: var(--lag), calc(2 * var(--lag));
+  }
+  .brand path:nth-child(2) { --lag: .16s }
+  .brand path:nth-child(3) { --lag: .32s }
+  .brand path:nth-child(4) { --lag: .48s }
+  .brand path:nth-child(5) { --lag: .64s }
+  .brand:is(:hover, :focus-visible) path { animation-play-state: paused }
+  @keyframes wave {
+    28% { transform: scaleY(1.16) skewX(11deg) }
+    72% { transform: scale(.96, .72) skewX(-5deg) }
+  }
+  @keyframes tide {
+    30% { stroke: var(--lavender) }
+    58% { stroke: var(--peach) }
+    82% { stroke: var(--green) }
+  }
 }

@@ -12,7 +12,9 @@
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <header>
-    <a class="brand" href="/" aria-label="Bingfan Wu, home"><img src="/assets/mark.svg" width="56" height="40" alt=""></a>
+    <a class="brand" href="/" aria-label="Bingfan Wu, home">
+<%= File.read('assets/mark.svg').gsub(/^/, '      ') -%>
+    </a>
     <nav aria-label="Main">
       <a href="/"<%= ' aria-current="page"' if home %>>Home</a>
       <a href="/#research"<%= ' aria-current="true"' if topic %>>Research</a>
