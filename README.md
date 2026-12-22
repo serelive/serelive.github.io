@@ -17,7 +17,7 @@ Open <http://127.0.0.1:8080/>. The build regenerates `index.html`, `pages/*.html
 
 - Change shared navigation and contact links in `templates/layout.html.erb`.
 - Edit the introduction in `templates/home.html.erb`, the research links in `tools/build-site.rb` and the longer articles in `templates/research.html.erb`.
-- Selected projects appear in `templates/home.html.erb`. The Branchfold page and interactive checklist use `templates/branchfold.html.erb` and `assets/branchfold.js`. Both links to the hosted app use `BRANCHFOLD_URL` in `tools/build-site.rb`.
+- Selected projects appear in `templates/home.html.erb`. The Branchfold page, interactive Gantt chart and Markdown checklist use `templates/branchfold.html.erb` and `assets/branchfold.js`. Both links to the hosted app use `BRANCHFOLD_URL` in `tools/build-site.rb`.
 - The decorative illustration in `assets/tracts.svg` uses abstract curves. The theme switch and menu shortcuts live in `assets/site.js`. Edit styles in `styles/index.css`. Local font licenses are in `assets/fonts/`.
 - To refresh the public CV, copy the author-approved PDF to `documents/Resume.pdf`. The site build uses that PDF as supplied. Keep CV sources in the ignored `materials/` directory. The legacy `tools/build-cv.sh` script requires a local `materials/Resume.tex` and overwrites the public PDF.
 

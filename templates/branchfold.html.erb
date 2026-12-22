@@ -1,33 +1,68 @@
     <article class="article project-page">
       <a class="back" href="/#projects"><span aria-hidden="true">←</span> Selected projects</a>
-      <h1><%= title %></h1>
-      <p>I built Branchfold to break a rough plan into smaller steps. It turns a Markdown checklist into a tree, so I can focus on one branch or move a task and all its subtasks together.</p>
+      <h1><%= title %> <small>v0.2.0</small></h1>
+      <p>I built Branchfold to connect long-term goals with the work I plan to do each day. I can link a project to several goals, break it into a tree of tasks, and schedule the work without rearranging the tree.</p>
       <div class="project-links">
-        <a href="<%= BRANCHFOLD_URL %>">Open Branchfold <svg aria-hidden="true"><use href="/assets/icons.svg#external"/></svg></a>
-        <a href="https://github.com/Serelive/branchfold">Source on GitHub <svg aria-hidden="true"><use href="/assets/icons.svg#external"/></svg></a>
+        <a href="<%= BRANCHFOLD_URL %>">Open app <svg aria-hidden="true"><use href="/assets/icons.svg#external"/></svg></a>
+        <a href="https://github.com/Serelive/branchfold/blob/main/docs/user/index.md">User guide <svg aria-hidden="true"><use href="/assets/icons.svg#external"/></svg></a>
+        <a href="https://github.com/Serelive/branchfold">GitHub <svg aria-hidden="true"><use href="/assets/icons.svg#external"/></svg></a>
       </div>
 
       <h2>Planning a paper presentation</h2>
-      <p>Collapse “Prepare slides” to hide its subtasks.<span hidden id="demo-hint"> Check off “Rehearse” to see the Markdown change.</span></p>
+      <p>Suppose I’m giving a talk on Friday.<span id="demo-hint" hidden> Try moving the rehearsal to Thursday.</span> The Gantt chart shows when I plan to work, while the deadline stays fixed.</p>
       <div class="task-example">
-        <section aria-labelledby="tree-heading">
-          <h3 id="tree-heading">Task tree</h3>
+        <div class="plan-controls">
+          <label hidden>Rehearsal
+            <select>
+              <option value="2">Tuesday</option>
+              <option value="3" selected>Wednesday</option>
+              <option value="4">Thursday</option>
+              <option value="5">Friday</option>
+            </select>
+          </label>
+          <span>Due Friday</span>
+        </div>
+        <div class="plan-row weekdays" aria-hidden="true">
+          <span>Task tree</span>
+          <div><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span></div>
+        </div>
+        <details class="task-tree" open>
+          <summary class="plan-row">
+            <span>Present a paper</span>
+            <span class="track" style="--span: 5" role="img" aria-label="Monday to Friday"></span>
+          </summary>
+          <label class="plan-row">
+            <span><input type="checkbox" checked> Read the paper</span>
+            <span class="track" role="img" aria-label="Monday"></span>
+          </label>
           <details open>
-            <summary>Present a paper</summary>
-            <label><input type="checkbox" checked> Read the paper</label>
-            <details open>
-              <summary>Prepare slides</summary>
-              <label><input type="checkbox" checked> Pick a figure</label>
-              <label><input type="checkbox"> Explain the result</label>
-            </details>
-            <label><input type="checkbox"> Rehearse</label>
+            <summary class="plan-row">
+              <span>Prepare slides</span>
+              <span class="track" style="--start: 2; --span: 2" role="img" aria-label="Tuesday to Wednesday"></span>
+            </summary>
+            <label class="plan-row">
+              <span><input type="checkbox" checked> Pick a figure</span>
+              <span class="track" style="--start: 2" role="img" aria-label="Tuesday"></span>
+            </label>
+            <label class="plan-row">
+              <span><input type="checkbox"> Explain the result</span>
+              <span class="track" style="--start: 3" role="img" aria-label="Wednesday"></span>
+            </label>
           </details>
-        </section>
-        <section hidden aria-labelledby="markdown-heading">
-          <h3 id="markdown-heading">Markdown</h3>
+          <label class="plan-row">
+            <span><input type="checkbox"> Rehearse</span>
+            <span id="rehearsal" class="track" style="--start: 3" role="img" aria-label="Wednesday"></span>
+          </label>
+        </details>
+        <details class="checklist" hidden>
+          <summary>Markdown checklist</summary>
           <pre><code></code></pre>
-        </section>
+          <small>This example omits scheduling data from the checklist.</small>
+        </details>
       </div>
-      <p>The web app keeps the tree in your browser. You can export it as a Markdown checklist or a JSON backup. I also built a VS Code extension that uses the same editor.</p>
+
+      <h2>Across projects</h2>
+      <p>In the web app, I can keep research and coursework in separate workspaces and see both in one daily queue. The Eisenhower matrix helps me sort tasks by urgency and importance. The Deadlines view shows what’s due next, even if I haven’t scheduled it yet.</p>
+      <p>Branchfold stores work in the browser and supports Markdown and JSON backups. I can also share a plan as a PDF or edit a Markdown checklist locally with the VS Code development extension.</p>
     </article>
-    <script src="/assets/branchfold.js" defer></script>
+    <script src="/assets/branchfold.js?v=2" defer></script>
